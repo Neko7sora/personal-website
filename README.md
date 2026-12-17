@@ -20,3 +20,11 @@ Astro が生成した `dist/` を Workers Static Assets で配信します。Wor
 3. 初回公開後、Worker の workers.dev URL で表示を確認します。Cloudflare の DNS で既存の GitHub Pages 向け CNAME があれば切り替え時に削除し、Worker の Settings → Domains & Routes → Add → Custom Domain に `personal-github.n7s.dev` を追加します。HTTPS で表示を確認してから GitHub Pages の公開を停止します。
 
 ローカルでは `npm run check:deploy` で公開せずに検証できます。手動で公開する場合は `npx cf auth login` でログインして対象アカウントを確認し、`npm run deploy` を実行します。どちらも保存済みデータを使います。
+
+## License
+
+このサイトの独自実装は [MIT License](LICENSE.txt)（© 2026 Neko7sora）で公開しています。
+
+## References
+
+[github/personal-website](https://github.com/github/personal-website) を参考に、Astro で実装しました。言語ごとの色を定義する [colors.json](src/data/colors.json) と [favicon.ico](public/favicon.ico) は同リポジトリから転載しています。これらのファイルの著作権表示とライセンス全文は [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) に記載しています。
