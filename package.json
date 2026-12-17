@@ -9,6 +9,7 @@
     "refresh": "node scripts/refresh.mjs"
   },
   "dependencies": {
+    "@primer/css": "^22.3.4",
     "@primer/octicons": "^19.43.0",
     "astro": "7.5.1"
   }

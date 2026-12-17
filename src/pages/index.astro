@@ -1,4 +1,6 @@
 ---
+import '@primer/css/dist/color-modes.css'
+import '@primer/css/dist/core.css'
 import icons from '@primer/octicons'
 import user from '../data/github.json'
 import colors from '../data/colors.json'
@@ -7,84 +9,80 @@ const profile = `https://github.com/${user.login}`
 const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-color-mode="dark" data-dark-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
     <title>{user.name || user.login} · My Projects</title>
   </head>
-  <body>
-    <header>
-      <img src={user.avatar_url} width="150" height="150" alt="" />
-      <h1>{user.name || user.login}</h1>
-      {user.bio && <p>{user.bio}</p>}
-      <a href={profile}><Fragment set:html={icon('mark-github')} />@{user.login}</a>
-      {user.location && <p><Fragment set:html={icon('location')} />{user.location}</p>}
-      {user.hireable && <p>Available for hire</p>}
-      <nav>
-        <a href="https://keybase.io/neko7sora">Keybase</a>
-        <a href="https://twitter.com/Neko7sora">Twitter</a>
-      </nav>
-    </header>
-    <main>
-      <h2>My Projects</h2>
-      <p>GitHub repositories that I've built.</p>
-      <section aria-label="Projects">
-        {user.projects.map(({ name, description, language, stars, forks }) => {
-          const url = `${profile}/${name}`
-          return (
-            <article>
-              <h3><a href={url}><Fragment set:html={icon('repo')} />{name}</a></h3>
-              {description && <p dir="auto">{description}</p>}
-              <footer>
-                {language && <span><i style={{ background: colors[language as keyof typeof colors]?.color ?? '#888' }} />{language}</span>}
-                <a href={url + '/stargazers'} aria-label={`${stars} stars for ${name}`}><Fragment set:html={icon('star-fill')} />{stars}</a>
-                <a href={url + '/network/members'} aria-label={`${forks} forks of ${name}`}><Fragment set:html={icon('repo-forked')} />{forks}</a>
-              </footer>
-            </article>
-          )
-        })}
-      </section>
-    </main>
+  <body class="color-bg-default color-fg-default">
+    <div class="portfolio container-xl p-3 p-md-5">
+      <header class="text-center text-md-left">
+        <img class="circle border" src={user.avatar_url} width="150" height="150" alt="" />
+        <h1 class="h2 mt-3 mb-1">{user.name || user.login}</h1>
+        {user.bio && <p>{user.bio}</p>}
+        <a class="color-fg-muted f4" href={profile}><Fragment set:html={icon('mark-github')} />@{user.login}</a>
+        {user.location && <p class="mt-2"><Fragment set:html={icon('location')} />{user.location}</p>}
+        {user.hireable && <p>Available for hire</p>}
+        <nav class="d-flex flex-justify-center flex-md-justify-start mt-3">
+          <a class="btn mr-2" href="https://keybase.io/neko7sora">Keybase</a>
+          <a class="btn" href="https://twitter.com/Neko7sora">Twitter</a>
+        </nav>
+      </header>
+      <main>
+        <h2 class="h2">My Projects <span class="Counter">{user.projects.length}</span></h2>
+        <p class="color-fg-muted mb-3">GitHub repositories that I've built.</p>
+        <section aria-label="Projects">
+          {user.projects.map(({ name, description, language, stars, forks }) => {
+            const url = `${profile}/${name}`
+            return (
+              <article class="border rounded-2 p-3 d-flex flex-column">
+                <h3 class="f4"><a href={url}><Fragment set:html={icon('repo')} />{name}</a></h3>
+                {description && <p class="color-fg-muted mt-2" dir="auto">{description}</p>}
+                <footer class="d-flex flex-wrap mt-auto pt-3 f6 color-fg-muted">
+                  {language && <span><i style={{ background: colors[language as keyof typeof colors]?.color ?? '#888' }} />{language}</span>}
+                  <a class="color-fg-muted" href={url + '/stargazers'} aria-label={`${stars} stars for ${name}`}><Fragment set:html={icon('star-fill')} />{stars}</a>
+                  <a class="color-fg-muted" href={url + '/network/members'} aria-label={`${forks} forks of ${name}`}><Fragment set:html={icon('repo-forked')} />{forks}</a>
+                </footer>
+              </article>
+            )
+          })}
+        </section>
+      </main>
+    </div>
   </body>
 </html>
 
 <style>
-  * { box-sizing: border-box }
-  body {
-    margin: 0;
+  .portfolio, section {
     display: grid;
-    grid-template-columns: clamp(260px, 25%, 420px) 1fr;
-    min-height: 100vh;
-    background: #2f363d;
-    color: #f0f6fc;
-    font: 16px/1.5 system-ui, sans-serif;
+    gap: var(--base-size-16, 16px);
     overflow-wrap: anywhere;
   }
-  header, article { background: #24292e }
-  header { padding: 48px clamp(24px, 4vw, 64px) }
-  img { border-radius: 50% }
-  h1 { margin: 12px 0; font-size: 28px }
-  h2 { margin: 0; font-size: 24px }
-  h3 { margin: 0; font-size: 16px }
-  p { margin: 6px 0 14px }
-  a { color: #70b5ff; text-decoration: none }
-  a:hover, a:focus-visible { text-decoration: underline }
-  header a { color: inherit }
-  nav, footer { display: flex; gap: 8px 18px; flex-wrap: wrap }
-  nav { margin-top: 24px; font-size: 14px }
-  main { width: min(900px, 90%); margin: 48px auto; min-width: 0 }
-  section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 16px }
-  article { padding: 16px; border-radius: 6px; display: flex; flex-direction: column; font-size: 14px }
-  footer { margin-top: auto; padding-top: 12px; font-size: 12px }
-  :global(svg), i { vertical-align: -0.15em; margin-right: 6px; fill: #a5afb9 }
-  i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #ffffff33 }
-  @media (max-width: 760px) {
-    body { display: block }
-    header { text-align: center; padding: 24px }
-    nav { justify-content: center; margin-top: 12px }
+  .portfolio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--base-size-32, 32px);
+  }
+  section {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  }
+  footer { gap: 8px 16px }
+  :global(.octicon) { margin-right: 6px; vertical-align: text-bottom }
+  h3 :global(.octicon) { color: var(--fgColor-muted) }
+  i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--borderColor-muted);
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  @media (min-width: 768px) {
+    .portfolio { grid-template-columns: max(180px, 22%) minmax(0, 1fr) }
+  }
+  @media (max-width: 767px) {
     img { width: 96px; height: 96px }
-    main { margin: 24px auto }
   }
 </style>
