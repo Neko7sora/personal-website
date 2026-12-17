@@ -6,11 +6,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "refresh": "node scripts/refresh.mjs"
+    "refresh": "node scripts/refresh.mjs",
+    "deploy": "npm run build && cf deploy dist",
+    "check:deploy": "npm run build && cf deploy dist --dry-run"
   },
   "dependencies": {
     "@primer/css": "^22.3.4",
     "@primer/octicons": "^19.43.0",
     "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0"
   }
 }
