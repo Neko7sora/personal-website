@@ -8,7 +8,7 @@ npm run dev
 ```
 
 - `npm run refresh` で GitHub の公開プロフィールと、フォーク・アーカイブを除いた公開リポジトリを最終 push 順に最大100件取得し、`src/data/github.json` を更新します。必要に応じて環境変数 `GITHUB_TOKEN` を設定できます。
-- `npm run build` は保存済みデータから `dist/` を生成します。`npm run preview` で確認できます。
+- `npm run build` は保存済みデータから `dist/` を生成します。Astro のビルド完了時に `cf deploy dist --dry-run` で `.cloudflare/output/` も生成します。公開は行いません。`npm run preview` で確認できます。
 - `src/pages/index.astro` にページとSNSリンク、`public/` にfavicon があります。
 
 ## Cloudflare Workers への公開
@@ -19,7 +19,7 @@ Astro が生成した `dist/` を Workers Static Assets で配信します。Wor
 
 1. Cloudflare の Workers & Pages で `personal-website` の Settings → Builds を開き、GitHub の `Neko7sora/personal-website` を接続します。新規作成時は同じ名前でリポジトリをインポートします。
 2. ルートをリポジトリ直下、Production branch を `v2` に設定し、他ブランチの自動ビルドを無効にします。ビルド環境に `NODE_VERSION=26` を設定します。GitHub API の利用制限に応じて、読み取り専用の `GITHUB_TOKEN` をビルド用のシークレットに追加します。
-3. Build command を `npm run build:cloudflare`、Deploy command を `npx cf deploy dist` にします。依存関係のインストールは Workers Builds に任せます。データ取得、Astro ビルド、デプロイの事前検証がすべて成功すると公開されます。
+3. Build command を `npm run build:cloudflare`、Deploy command を `npx cf deploy --prebuilt` にします。依存関係のインストールは Workers Builds に任せます。データ取得、Astro ビルド、デプロイの事前検証がすべて成功すると公開されます。
 4. `v2` への push または Builds 画面からの手動ビルドで更新できます。
 
 ### 毎時の更新
