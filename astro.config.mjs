@@ -7,8 +7,10 @@ export default defineConfig({
     {
       name: "github-data",
       hooks: {
-        "astro:build:start": async () => {
+        "astro:build:start": async ({ logger }) => {
+          logger.info("Fetching data from GitHub...");
           await import("./scripts/refresh.mjs");
+          logger.info("GitHub data updated successfully.");
         },
       },
     },
