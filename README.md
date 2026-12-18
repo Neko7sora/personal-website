@@ -15,9 +15,22 @@ npm run dev
 
 Astro が生成した `dist/` を Workers Static Assets で配信します。Worker 名は `cloudflare.config.ts` の `personal-website` です。
 
-1. GitHub Actions のリポジトリ Secrets に `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` を登録します。トークンには対象アカウントの Workers Scripts 編集権限を付与します。
-2. `master` への push、毎時、手動実行時に GitHub Actions がデータ取得、ビルド、デプロイの事前検証を行います。すべて成功した場合に限り、`master` から公開します。
-3. 初回公開後、Worker の workers.dev URL で表示を確認します。Cloudflare の DNS で既存の GitHub Pages 向け CNAME があれば切り替え時に削除し、Worker の Settings → Domains & Routes → Add → Custom Domain に `personal-github.n7s.dev` を追加します。HTTPS で表示を確認してから GitHub Pages の公開を停止します。
+### Workers Builds
+
+1. Cloudflare の Workers & Pages で `personal-website` の Settings → Builds を開き、GitHub の `Neko7sora/personal-website` を接続します。新規作成時は同じ名前でリポジトリをインポートします。
+2. ルートをリポジトリ直下、Production branch を `v2` に設定し、他ブランチの自動ビルドを無効にします。ビルド環境に `NODE_VERSION=26` を設定します。GitHub API の利用制限に応じて、読み取り専用の `GITHUB_TOKEN` をビルド用のシークレットに追加します。
+3. Build command を `npm run build:cloudflare`、Deploy command を `npx cf deploy dist` にします。依存関係のインストールは Workers Builds に任せます。データ取得、Astro ビルド、デプロイの事前検証がすべて成功すると公開されます。
+4. `v2` への push または Builds 画面からの手動ビルドで更新できます。
+
+### 毎時の更新
+
+1. 同じ Settings → Builds → Deploy Hooks で `v2` 用の [Deploy Hook](https://developers.cloudflare.com/changelog/post/2026-04-01-deploy-hooks/) を作成します。URL を知る人はビルドを開始できるため、公開しないでください。
+2. Workers & Pages で別の Worker `personal-website-scheduler` を作成し、コードエディターに [scheduler.mjs](scripts/scheduler.mjs) の内容を貼り付けます。Settings → Variables and Secrets に種類 Secret で `DEPLOY_HOOK_URL` を追加し、先ほどの URL を設定してデプロイします。公開用の HTTP ルートは不要です。
+3. この Worker の Settings → Trigger Events に Cron Trigger `0 * * * *` を追加します。毎時0分にサイトのビルドが始まることを `personal-website` のビルド履歴で確認します。
+
+### ドメインとローカルでの確認
+
+初回公開後、Worker の workers.dev URL で表示を確認します。Cloudflare の DNS で既存の GitHub Pages 向け CNAME があれば切り替え時に削除し、Worker の Settings → Domains & Routes → Add → Custom Domain に `personal-github.n7s.dev` を追加します。HTTPS で表示を確認してから GitHub Pages の公開を停止します。
 
 ローカルでは `npm run check:deploy` で公開せずに検証できます。手動で公開する場合は `npx cf auth login` でログインして対象アカウントを確認し、`npm run deploy` を実行します。どちらも保存済みデータを使います。
 

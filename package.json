@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:cloudflare": "npm run refresh && npm run check:deploy",
     "preview": "astro preview",
     "refresh": "node scripts/refresh.mjs",
     "deploy": "npm run build && cf deploy dist",
