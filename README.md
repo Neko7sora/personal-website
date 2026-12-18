@@ -8,7 +8,7 @@ npm run dev
 ```
 
 - `npm run refresh` で GitHub の公開プロフィールと、フォーク・アーカイブを除いた公開リポジトリを最終 push 順に最大100件取得し、`src/data/github.json` を更新します。必要に応じて環境変数 `GITHUB_TOKEN` を設定できます。
-- `npm run build` はGitHub のデータを取得してから `dist/` を生成します。Astro のビルド完了時に `cf deploy dist --dry-run` で `.cloudflare/output/` も生成します。公開は行いません。`npm run preview` で確認できます。
+- `npm run build` はGitHub のデータを取得してから `dist/` を生成します。Astro のビルド完了時に静的ファイルと `worker.js` を `.cloudflare/output/` にまとめ、`cf deploy --prebuilt --dry-run` で検証します。公開は行いません。`npm run preview` で確認できます。
 - `src/pages/index.astro` にページとSNSリンク、`public/` にfavicon があります。
 
 ## Cloudflare Workers への公開
@@ -23,6 +23,8 @@ Astro が生成した `dist/` を Workers Static Assets で配信します。Wor
 4. `v2` への push または Builds 画面からの手動ビルドで更新できます。
 
 ビルドごとに GitHub から最新のデータを取得します。定期更新は行わず、取得に失敗した場合はビルドを停止します。
+
+公開後、Worker の「設定」→「トリガーイベント」から Cron トリガーを追加できます。`worker.js` の `scheduled` は Cron 式と予定時刻をログに記録します。サイトの再ビルドは実行しません。
 
 ### ドメインとローカルでの確認
 
