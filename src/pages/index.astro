@@ -22,11 +22,11 @@ const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
         <img class="circle border" src={user.avatar_url} width="150" height="150" alt="" />
         <h1 class="h2 mt-3 mb-1">{user.name || user.login}</h1>
         {user.bio && <p>{user.bio}</p>}
-        <a class="color-fg-muted f4" href={profile}><Fragment set:html={icon('mark-github')} />@{user.login}</a>
+        <a target="_blank" rel="noopener" class="color-fg-muted f4" href={profile}><Fragment set:html={icon('mark-github')} />@{user.login}</a>
         {user.location && <p class="mt-2"><Fragment set:html={icon('location')} />{user.location}</p>}
         {user.hireable && <p>Available for hire</p>}
         <nav class="d-flex flex-justify-center flex-md-justify-start mt-3">
-          <a class="btn" href="https://x.com/Neko7sora">X</a>
+          <a target="_blank" rel="noopener" class="btn" href="https://x.com/Neko7sora">X</a>
         </nav>
       </header>
       <main>
@@ -37,12 +37,12 @@ const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
             const url = `${profile}/${name}`
             return (
               <article class="border rounded-2 p-3 d-flex flex-column">
-                <h3 class="f4"><a href={url}><Fragment set:html={icon('repo')} />{name}</a></h3>
+                <h3 class="f4"><a target="_blank" rel="noopener" href={url}><Fragment set:html={icon('repo')} />{name}</a></h3>
                 {description && <p class="color-fg-muted mt-2" dir="auto">{description}</p>}
                 <footer class="d-flex flex-wrap mt-auto pt-3 f6 color-fg-muted">
                   {language && <span><i style={{ background: colors[language as keyof typeof colors]?.color ?? '#888' }} />{language}</span>}
-                  <a class="color-fg-muted" href={url + '/stargazers'} aria-label={`${stars} stars for ${name}`}><Fragment set:html={icon('star-fill')} />{stars}</a>
-                  <a class="color-fg-muted" href={url + '/network/members'} aria-label={`${forks} forks of ${name}`}><Fragment set:html={icon('repo-forked')} />{forks}</a>
+                  <a target="_blank" rel="noopener" class="color-fg-muted" href={url + '/stargazers'} aria-label={`${stars} stars for ${name}`}><Fragment set:html={icon('star-fill')} />{stars}</a>
+                  <a target="_blank" rel="noopener" class="color-fg-muted" href={url + '/network/members'} aria-label={`${forks} forks of ${name}`}><Fragment set:html={icon('repo-forked')} />{forks}</a>
                 </footer>
               </article>
             )
