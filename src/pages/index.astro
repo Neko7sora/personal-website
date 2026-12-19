@@ -5,6 +5,8 @@ import icons from '@primer/octicons'
 import user from '../data/github.json'
 
 const profile = `https://github.com/${user.login}`
+const favicon = new URL(user.avatar_url)
+favicon.searchParams.set('s', '64')
 const languages = [...new Set(user.projects.map(project => project.language).filter(Boolean))].sort()
 const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
 ---
@@ -13,7 +15,7 @@ const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href={favicon.href} />
     <title>{user.name || user.login} · My Projects</title>
   </head>
   <body class="color-bg-default color-fg-default">

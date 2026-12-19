@@ -9,7 +9,7 @@ npm run dev
 
 - `npm run refresh` で GitHub の公開プロフィールと、フォーク・アーカイブを除いた公開リポジトリを最終 push 順に最大100件取得し、`src/data/github.json` を更新します。環境変数 `GITHUB_TOKEN` を設定すると、GitHub GraphQL API から各リポジトリの主要言語の色も取得します。取得できた色だけを言語別に `src/data/colors.json` に追加・更新します。トークン未設定時や取得失敗時、色が空の場合は保存済みの色を使い、未登録の言語は灰色で表示します。
 - `npm run build` はGitHub のデータを取得してから `dist/` を生成します。Astro のビルド完了時に静的ファイルと `worker.js` を `.cloudflare/output/` にまとめ、`cf deploy --prebuilt --dry-run` で検証します。公開は行いません。`npm run preview` で確認できます。
-- `src/pages/index.astro` にページとSNSリンク、`public/` にfavicon があります。
+- `src/pages/index.astro` にページとSNSリンクがあります。favicon にはプロフィールと同じ GitHub アバターを使います。
 
 ## Cloudflare Workers への公開
 
@@ -38,4 +38,4 @@ Astro が生成した `dist/` を Workers Static Assets で配信します。Wor
 
 ## References
 
-[github/personal-website](https://github.com/github/personal-website) を参考に、Astro で実装しました。[favicon.ico](public/favicon.ico) は同リポジトリから転載しています。[colors.json](src/data/colors.json) の初期データも同リポジトリから言語名と色を抽出したものです。これらのファイルの著作権表示とライセンス全文は [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) に記載しています。
+[github/personal-website](https://github.com/github/personal-website) を参考に、Astro で実装しました。[colors.json](src/data/colors.json) の初期データは同リポジトリから言語名と色を抽出したものです。初期データの著作権表示とライセンス全文は [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) に記載しています。
