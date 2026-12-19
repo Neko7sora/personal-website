@@ -3,7 +3,6 @@ import '@primer/css/dist/color-modes.css'
 import '@primer/css/dist/core.css'
 import icons from '@primer/octicons'
 import user from '../data/github.json'
-import colors from '../data/colors.json'
 
 const profile = `https://github.com/${user.login}`
 const languages = [...new Set(user.projects.map(project => project.language).filter(Boolean))].sort()
@@ -43,14 +42,14 @@ const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
         </div>
         <p id="empty" hidden>No projects match. Try another search or clear the filters.</p>
         <section aria-label="Projects">
-          {user.projects.map(({ name, description, language, stars, forks }) => {
+          {user.projects.map(({ name, description, language, color, stars, forks }) => {
             const url = `${profile}/${name}`
             return (
               <article data-language={language} class="border rounded-2 p-3 d-flex flex-column">
                 <h3 class="f4"><a target="_blank" rel="noopener" href={url}><Fragment set:html={icon('repo')} />{name}</a></h3>
                 {description && <p class="color-fg-muted mt-2" dir="auto">{description}</p>}
                 <footer class="d-flex flex-wrap mt-auto pt-3 f6 color-fg-muted">
-                  {language && <span><i style={{ background: colors[language as keyof typeof colors]?.color ?? '#888' }} />{language}</span>}
+                  {language && <span><i style={{ background: color ?? '#888' }} />{language}</span>}
                   <a target="_blank" rel="noopener" class="color-fg-muted" href={url + '/stargazers'} aria-label={`${stars} stars for ${name}`}><Fragment set:html={icon('star-fill')} />{stars}</a>
                   <a target="_blank" rel="noopener" class="color-fg-muted" href={url + '/network/members'} aria-label={`${forks} forks of ${name}`}><Fragment set:html={icon('repo-forked')} />{forks}</a>
                 </footer>

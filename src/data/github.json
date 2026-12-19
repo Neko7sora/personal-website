@@ -7,207 +7,196 @@
   "hireable": null,
   "projects": [
     {
+      "name": "personal-website",
+      "description": null,
+      "language": "Astro",
+      "stars": 0,
+      "forks": 0,
+      "color": "#ff5a03"
+    },
+    {
+      "name": "wiki-modoki",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "color": "#3178c6"
+    },
+    {
+      "name": "Neko7sora",
+      "description": "Github Profile",
+      "language": null,
+      "stars": 4,
+      "forks": 0,
+      "color": null
+    },
+    {
       "name": "misskey-tauri",
       "description": "Rust  + Webview2",
       "language": "Rust",
       "stars": 6,
-      "forks": 1
+      "forks": 1,
+      "color": "#dea584"
     },
     {
       "name": "discord-tauri",
       "description": "シンプルなブラウザでDiscordを開くやつ Rust + Webview2",
       "language": "Rust",
       "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "streamdeck-media-controls",
-      "description": null,
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "github-readme-stats-api",
-      "description": "⚡ Dynamically generated stats for your github readmes - Dependency Latest Fork",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 3
-    },
-    {
-      "name": "osmosfeed",
-      "description": null,
-      "language": null,
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "Discord-Oauth2",
-      "description": "Discord Oauth2 でログインする → プロキシ先のサイトを表示",
-      "language": "EJS",
-      "stars": 2,
-      "forks": 1
-    },
-    {
-      "name": "kpw-web",
-      "description": "かめぱわぁ～るどWebサイト",
-      "language": null,
-      "stars": 5,
-      "forks": 10
-    },
-    {
-      "name": "docs.n7s.dev",
-      "description": null,
-      "language": "MDX",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "updating-wiki",
-      "description": null,
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "Neko7sora",
-      "description": "Github Profile｜Pushed to https://gitlab.com/Neko7sora/Neko7sora",
-      "language": null,
-      "stars": 4,
-      "forks": 0
-    },
-    {
-      "name": "piping-nodejs-api",
-      "description": "🌐 Infinitely transfer between every device over pure HTTP with pipes or browsers",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": "#dea584"
     },
     {
       "name": "maintenance-site",
       "description": null,
       "language": "HTML",
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": "#e34c26"
+    },
+    {
+      "name": "streamdeck-media-controls",
+      "description": "A Stream Deck plugin for Windows and macOS that controls media playback and volume, displays track details, and supports Stream Deck + dials.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "color": "#f1e05a"
+    },
+    {
+      "name": "Discord-Oauth2",
+      "description": "Discord Oauth2 でログインする → プロキシ先のサイトを表示",
+      "language": "EJS",
+      "stars": 2,
+      "forks": 1,
+      "color": "#a91e50"
+    },
+    {
+      "name": "kpw-web",
+      "description": "かめぱわぁ～るどWebサイト",
+      "language": null,
+      "stars": 5,
+      "forks": 10,
+      "color": null
+    },
+    {
+      "name": "docs.n7s.dev",
+      "description": null,
+      "language": "MDX",
+      "stars": 0,
+      "forks": 0,
+      "color": "#fcb32c"
+    },
+    {
+      "name": "piping-nodejs-api",
+      "description": "🌐 Infinitely transfer between every device over pure HTTP with pipes or browsers",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "color": "#f1e05a"
     },
     {
       "name": "actions-commit",
       "description": "Composite action to commit and push changes to git using the email address of the GitHub Actions bot. ",
       "language": null,
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": "AASS.js",
       "description": "Automatic Active Server Selection.js",
       "language": "JavaScript",
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": "#f1e05a"
     },
     {
       "name": "babel-playground",
       "description": null,
       "language": "JavaScript",
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": "#f1e05a"
     },
     {
       "name": "neko7sora.ndns.xyz",
       "description": "neko7sora.ndns.xyz",
       "language": null,
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": "hugo-playground",
       "description": "hugo",
       "language": null,
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": "gh-pages",
       "description": "Github pages Template",
       "language": null,
       "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "cloudflare-pages",
-      "description": "Cloudflare Pages",
-      "language": null,
-      "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": ".github",
       "description": null,
       "language": null,
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": "swc-playground",
       "description": null,
       "language": "JavaScript",
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": "#f1e05a"
     },
     {
       "name": "neko7sora.f5.si",
       "description": "neko7sora.f5.si",
       "language": null,
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": "esbuild-playground",
       "description": null,
       "language": "TypeScript",
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": "#3178c6"
     },
     {
       "name": "patches",
       "description": "セキュリティ上の問題を修正するパッチや依存関係を更新するパッチなど",
       "language": null,
       "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     },
     {
       "name": "Neko7sora.github.io",
       "description": "v2 picocss｜Github Pages + KeyBase identity (v1 materialize)",
       "language": "JavaScript",
       "stars": 1,
-      "forks": 0
+      "forks": 0,
+      "color": "#f1e05a"
     },
     {
       "name": "neko7sora.is-a.dev",
       "description": null,
       "language": null,
       "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "wiki-modoki",
-      "description": null,
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "nekomiyasorato.pages.dev",
-      "description": null,
-      "language": null,
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "name": "neko7sora.pages.dev",
-      "description": "KeyBase identity",
-      "language": null,
-      "stars": 0,
-      "forks": 0
+      "forks": 0,
+      "color": null
     }
   ]
 }
