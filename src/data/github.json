@@ -26,7 +26,7 @@
       "name": "Neko7sora",
       "description": "Github Profile",
       "language": null,
-      "stars": 4,
+      "stars": 3,
       "forks": 0,
       "color": null
     },
@@ -87,14 +87,6 @@
       "color": "#fcb32c"
     },
     {
-      "name": "piping-nodejs-api",
-      "description": "🌐 Infinitely transfer between every device over pure HTTP with pipes or browsers",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "color": "#f1e05a"
-    },
-    {
       "name": "actions-commit",
       "description": "Composite action to commit and push changes to git using the email address of the GitHub Actions bot. ",
       "language": null,
@@ -105,14 +97,6 @@
     {
       "name": "AASS.js",
       "description": "Automatic Active Server Selection.js",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "color": "#f1e05a"
-    },
-    {
-      "name": "babel-playground",
-      "description": null,
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,
@@ -165,14 +149,6 @@
       "stars": 0,
       "forks": 0,
       "color": null
-    },
-    {
-      "name": "esbuild-playground",
-      "description": null,
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "color": "#3178c6"
     },
     {
       "name": "patches",

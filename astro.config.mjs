@@ -13,6 +13,7 @@ import cloudflare from "./cloudflare.config.ts";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
+  build: { inlineStylesheets: "always" },
   integrations: [
     {
       name: "github-data",

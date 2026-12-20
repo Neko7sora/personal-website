@@ -1,141 +1,148 @@
 ---
-import '@primer/css/dist/color-modes.css'
-import '@primer/css/dist/core.css'
 import icons from '@primer/octicons'
+import { Image } from 'astro:assets'
+import landscape from '../assets/fuji.avif'
 import user from '../data/github.json'
+import '../styles/portfolio.css'
 
 const profile = `https://github.com/${user.login}`
-const favicon = new URL(user.avatar_url)
-favicon.searchParams.set('s', '64')
+const displayName = user.name || user.login
+const avatar = (size: number) => {
+  const url = new URL(user.avatar_url)
+  url.searchParams.set('s', String(size))
+  return url.href
+}
+
 const languages = [...new Set(user.projects.map(project => project.language).filter(Boolean))].sort()
-const icon = (name: string) => icons[name].toSVG({ 'aria-hidden': true })
+const hasUnassigned = user.projects.some(project => !project.language)
+const icon = (name: string) => icons[name].toSVG()
 ---
 <!doctype html>
-<html lang="en" data-color-mode="dark" data-dark-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href={favicon.href} />
-    <title>{user.name || user.login} · My Projects</title>
+    <meta name="theme-color" content="#0b0f16" />
+    <meta name="description" content={`Explore ${displayName}’s public GitHub projects. Search repositories and filter by programming language.`} />
+    <link rel="icon" href={avatar(64)} />
+    <title>{displayName} · My Projects</title>
   </head>
-  <body class="color-bg-default color-fg-default">
-    <div class="portfolio container-xl p-3 p-md-5">
-      <header class="text-center text-md-left">
-        <img class="circle border" src={user.avatar_url} width="150" height="150" alt="" />
-        <h1 class="h2 mt-3 mb-1">{user.name || user.login}</h1>
-        {user.bio && <p>{user.bio}</p>}
-        <a target="_blank" rel="noopener" class="color-fg-muted f4" href={profile}><Fragment set:html={icon('mark-github')} />@{user.login}</a>
-        {user.location && <p class="mt-2"><Fragment set:html={icon('location')} />{user.location}</p>}
-        {user.hireable && <p>Available for hire</p>}
-        <nav class="d-flex flex-justify-center flex-md-justify-start mt-3">
-          <a target="_blank" rel="noopener" class="btn" href="https://x.com/Neko7sora">X</a>
-        </nav>
-      </header>
-      <main>
-        <h2 class="h2">My Projects <span class="Counter" id="count" aria-live="polite" aria-atomic="true">{user.projects.length}</span></h2>
-        <p class="color-fg-muted mb-3">GitHub repositories that I've built.</p>
-        <div id="filters" class="mb-3" hidden>
-          <input id="query" type="search" class="form-control" aria-label="Search projects" placeholder="Search projects…" />
-          <select id="language" class="form-select" aria-label="Filter by language">
+  <body>
+    <!-- Share the repeated Octicon paths across all repository links. -->
+    <svg width="0" height="0" aria-hidden="true" class="symbols">
+      {['book', 'arrow-up-right', 'star', 'repo-forked'].map(name => (
+        <symbol id={`icon-${name}`} viewBox="0 0 16 16" set:html={icons[name].heights[16].path} />
+      ))}
+    </svg>
+    <header>
+      <Image
+        class="landscape"
+        src={landscape}
+        alt=""
+        widths={[768, 1536, landscape.width]}
+        sizes="(max-width: 48rem) 48rem, 100vw"
+        format="avif"
+        quality={60}
+        priority
+      />
+      <div class="profile container">
+        <img
+          class="avatar"
+          src={avatar(128)}
+          srcset={[64, 96, 128, 192, 256].map(size => `${avatar(size)} ${size}w`).join(', ')}
+          sizes="(max-width: 48rem) 60px, clamp(80px, 8.5vw, 128px)"
+          width="128"
+          height="128"
+          alt=""
+        />
+        <div>
+          <h1>{displayName}</h1>
+          {user.bio && <p dir="auto">{user.bio}</p>}
+          <div class="details">
+            <a href={profile} target="_blank" rel="noopener">
+              <Fragment set:html={icon('mark-github')} />@{user.login}
+            </a>
+            {user.location && <span><Fragment set:html={icon('location')} />{user.location}</span>}
+            <a class="social" href="https://x.com/Neko7sora" target="_blank" rel="noopener" aria-label="Neko7sora on X">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M2 2h4.7L18 18h-4.7zM17.5 2l-6.3 7M8.8 11l-6.3 7" />
+              </svg>
+              <svg aria-hidden="true"><use href="#icon-arrow-up-right" /></svg>
+            </a>
+          </div>
+          {user.hireable && <p>Available for hire</p>}
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <div class="heading">
+        <h2>My Projects</h2>
+        <output id="count" for="query language" aria-label="Matching projects">{user.projects.length}</output>
+        <div id="views" role="group" aria-label="Project layout" hidden>
+          <button type="button" value="grid" aria-label="Grid view" title="Grid view" aria-pressed="true">
+            <Fragment set:html={icon('apps')} />
+          </button>
+          <button type="button" value="list" aria-label="List view" title="List view" aria-pressed="false">
+            <Fragment set:html={icon('list-unordered')} />
+          </button>
+        </div>
+      </div>
+      <search id="filters" aria-label="Projects" hidden>
+        <label>
+          <Fragment set:html={icon('search')} />
+          <input id="query" type="search" aria-label="Search projects" placeholder="Search projects…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </label>
+        <label>
+          <Fragment set:html={icon('code')} />
+          <select id="language" aria-label="Filter by language">
             <option value="">All languages</option>
             {languages.map(language => <option>{language}</option>)}
+            {hasUnassigned && <option value="none">No language</option>}
           </select>
-          <button class="btn" type="button" id="clear">Clear filters</button>
-        </div>
-        <p id="empty" hidden>No projects match. Try another search or clear the filters.</p>
-        <section aria-label="Projects">
-          {user.projects.map(({ name, description, language, color, stars, forks }) => {
-            const url = `${profile}/${name}`
-            return (
-              <article data-language={language} class="border rounded-2 p-3 d-flex flex-column">
-                <h3 class="f4"><a target="_blank" rel="noopener" href={url}><Fragment set:html={icon('repo')} />{name}</a></h3>
-                {description && <p class="color-fg-muted mt-2" dir="auto">{description}</p>}
-                <footer class="d-flex flex-wrap mt-auto pt-3 f6 color-fg-muted">
-                  {language && <span><i style={{ background: color ?? '#888' }} />{language}</span>}
-                  <a target="_blank" rel="noopener" class="color-fg-muted" href={url + '/stargazers'} aria-label={`${stars} stars for ${name}`}><Fragment set:html={icon('star-fill')} />{stars}</a>
-                  <a target="_blank" rel="noopener" class="color-fg-muted" href={url + '/network/members'} aria-label={`${forks} forks of ${name}`}><Fragment set:html={icon('repo-forked')} />{forks}</a>
-                </footer>
-              </article>
-            )
-          })}
-        </section>
-      </main>
-    </div>
-    <script>
-      const filters = document.querySelector<HTMLElement>('#filters')!
-      const query = document.querySelector<HTMLInputElement>('#query')!
-      const language = document.querySelector<HTMLSelectElement>('#language')!
-      const projects = Array.from(document.querySelectorAll('article'), card => ({
-        card,
-        text: [card.querySelector('h3')?.textContent, card.querySelector('p')?.textContent, card.dataset.language].join(' ').toLowerCase()
-      }))
-
-      function update() {
-        const term = query.value.trim().toLowerCase()
-        let count = 0
-        for (const { card, text } of projects) {
-          card.hidden = !text.includes(term) || (!!language.value && card.dataset.language !== language.value)
-          if (!card.hidden) count++
-        }
-        document.querySelector('#count')!.textContent = term || language.value ? `${count} / ${projects.length}` : String(count)
-        document.querySelector<HTMLElement>('#empty')!.hidden = count > 0
-      }
-
-      query.addEventListener('input', update)
-      language.addEventListener('change', update)
-      document.querySelector('#clear')!.addEventListener('click', () => {
-        query.value = language.value = ''
-        update()
-        query.focus()
-      })
-      filters.hidden = false
-      update()
-    </script>
+          <Fragment set:html={icon('chevron-down')} />
+        </label>
+        <label>
+          <Fragment set:html={icon('sort-desc')} />
+          <select id="sort" aria-label="Sort projects">
+            <option value="pushed">Last pushed</option>
+            <option value="stars">Most stars</option>
+            <option value="forks">Most forks</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+          <Fragment set:html={icon('chevron-down')} />
+        </label>
+        <button type="button" id="clear" hidden><Fragment set:html={icon('x')} />Clear filters</button>
+      </search>
+      <p id="empty" hidden={user.projects.length > 0}>
+        {user.projects.length ? 'No projects match. Try another search or clear the filters.' : 'No public projects yet.'}
+      </p>
+      <section id="projects" aria-label="Projects">
+        {user.projects.map(({ name, description, language, color, stars, forks }) => {
+          const url = `${profile}/${name}`
+          return (
+            <article data-language={language} data-stars={stars} data-forks={forks}>
+              <h3>
+                <a href={url} target="_blank" rel="noopener">
+                  <svg class="book" aria-hidden="true"><use href="#icon-book" /></svg>
+                  {name}
+                  <svg class="arrow" aria-hidden="true"><use href="#icon-arrow-up-right" /></svg>
+                </a>
+              </h3>
+              {description && <p dir="auto">{description}</p>}
+              <footer>
+                {language && <span><i style={{ backgroundColor: color ?? '#888' }} />{language}</span>}
+                <a href={url + '/stargazers'} target="_blank" rel="noopener" aria-label={`${stars} ${stars === 1 ? 'star' : 'stars'} for ${name}`}>
+                  <svg aria-hidden="true"><use href="#icon-star" /></svg>{stars}
+                </a>
+                <a href={url + '/network/members'} target="_blank" rel="noopener" aria-label={`${forks} ${forks === 1 ? 'fork' : 'forks'} of ${name}`}>
+                  <svg aria-hidden="true"><use href="#icon-repo-forked" /></svg>{forks}
+                </a>
+              </footer>
+            </article>
+          )
+        })}
+      </section>
+    </main>
+    <script src="../scripts/projects.ts"></script>
   </body>
 </html>
-
-<style>
-  .portfolio, section {
-    display: grid;
-    gap: var(--base-size-16, 16px);
-    overflow-wrap: anywhere;
-  }
-  .portfolio {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--base-size-32, 32px);
-  }
-  section {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  }
-  article[hidden] { display: none !important }
-  #filters:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .btn { padding: 6px 16px }
-  nav .btn { min-width: 44px }
-  #query { flex: 1 1 240px; min-width: 0 }
-  #language { flex: 1 1 auto }
-  @media (max-width: 767px) {
-    #filters > * { min-height: 44px; font-size: 16px }
-  }
-  footer { gap: 8px 16px }
-  :global(.octicon) { margin-right: 6px; vertical-align: text-bottom }
-  h3 :global(.octicon) { color: var(--fgColor-muted) }
-  i {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border: 1px solid var(--borderColor-muted);
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: -1px;
-  }
-  @media (min-width: 768px) {
-    .portfolio { grid-template-columns: max(180px, 22%) minmax(0, 1fr) }
-  }
-  @media (max-width: 767px) {
-    img { width: 96px; height: 96px }
-  }
-</style>
