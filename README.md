@@ -1,4 +1,6 @@
 # Neko7sora / personal-website
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FNeko7sora%2Fpersonal-website.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FNeko7sora%2Fpersonal-website?ref=badge_shield)
+
 
 [公開サイト](https://personal-github.n7s.dev/) は Astro で静的に生成します。Node.js 26 と npm を使います。
 
@@ -35,6 +37,9 @@ Astro が生成した `dist/` を Workers Static Assets で配信します。Wor
 ## License
 
 このサイトの独自実装は [MIT License](LICENSE.txt)（© 2026 Neko7sora）で公開しています。
+
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FNeko7sora%2Fpersonal-website.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FNeko7sora%2Fpersonal-website?ref=badge_large)
 
 ## References
 
