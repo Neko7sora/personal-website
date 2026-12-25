@@ -12,11 +12,11 @@
     "check:deploy": "npm run build"
   },
   "dependencies": {
-    "@primer/octicons": "^19.43.0",
-    "astro": "7.5.1"
+    "@primer/octicons": "^19.44.0",
+    "astro": "7.5.3"
   },
   "devDependencies": {
-    "@cloudflare/build-output-utils": "^1.0.3",
-    "cf": "^1.1.0"
+    "@cloudflare/build-output-utils": "^1.0.5",
+    "cf": "^1.4.0"
   }
 }
